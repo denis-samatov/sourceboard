@@ -47,4 +47,4 @@ uv run --locked sourceboard search "пассажиров стало меньше
 uv run --locked sourceboard export --format markdown -o "$sample_root/dossier.md"
 ```
 
-To try embedding-based retrieval or transcription on your own archive, see [Configuration](CONFIGURATION.md) and the [runbook](RUNBOOK.md).
+To try embedding-based retrieval or transcription on your own archive, see [Configuration](CONFIGURATION.md) and the [runbook](RUNBOOK.md), or return to the [README](../README.md).

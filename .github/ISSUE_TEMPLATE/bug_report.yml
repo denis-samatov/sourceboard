@@ -1,0 +1,65 @@
+name: Bug report
+description: Report a bug or unexpected behavior in SourceBoard.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please use synthetic data or redacted paths — never paste private archives or credentials.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Clear, concise description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands, UI actions, or minimal file sample that trigger the issue.
+      placeholder: |
+        1. Run `...`
+        2. Search for `...`
+        3. Observe `...`
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior
+      description: What did you expect to happen, and what actually happened?
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "e.g., macOS 15 arm64, Ubuntu 24.04 x86_64"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "e.g., 3.12.x, 3.13.x"
+    validations:
+      required: true
+  - type: dropdown
+    id: embedder
+    attributes:
+      label: Embedder mode
+      options:
+        - hash (lexical fallback)
+        - gemma (EmbeddingGemma 2)
+        - auto
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error output
+      description: Paste any relevant terminal output or traceback.
+      render: text

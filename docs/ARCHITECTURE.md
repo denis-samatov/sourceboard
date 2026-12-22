@@ -4,37 +4,17 @@ SourceBoard is a local multimodal evidence board designed to discover, track, an
 
 ## System Overview
 
-```
-Sources (PDF, DOCX, Images, Video, Audio, Subtitles)
-                       │
-                       ▼
-    Ingestion Pipeline (`ingestion/extract.py`)
- (pypdf, python-docx, tesseract OCR, faster-whisper, ffmpeg)
-                       │
-                       ▼
-          Chunking & Location Pinning
-         (pages, cue spans, timecodes)
-                       │
-                       ▼
-    Multimodal Embedding (`ingestion/embed.py`)
-   (EmbeddingGemma 2 via sentence-transformers)
-                       │
-                       ▼
-          Storage Engine (`core/db.py`)
-   (SQLite3: sources, chunks, FTS5 index, vectors)
-                       │
-       ┌───────────────┴───────────────┐
-       ▼                               ▼
-Hybrid Search (`search/search.py`)  Evidence Board (`board/board.py`)
-(FTS5 + Modality Vectors, RRF)      (Claims, Roles, Verification)
-       │                               │
-       └───────────────┬───────────────┘
-                       ▼
-        HTTP API & Web UI (`api/api.py`, `api/web/`)
-                       │
-                       ▼
-          Export Engine (`board/export.py`)
-           (Markdown Dossier, CSV, JSON)
+```mermaid
+flowchart TD
+    Sources["Sources (PDF, DOCX, TXT/MD, Images, Video, Audio, Subtitles)"] --> Extract["Ingestion Pipeline<br/>ingestion/extract.py"]
+    Extract --> Chunk["Chunking & Location Pinning<br/>(pages, cue spans, timecodes)"]
+    Chunk --> Embed["Multimodal Embedding<br/>ingestion/embed.py"]
+    Embed --> DB[("Storage Engine<br/>core/db.py (SQLite + FTS5 + vectors)")]
+    DB --> Search["Hybrid Search<br/>search/search.py (FTS5 + RRF)"]
+    DB --> Board["Evidence Board<br/>board/board.py (Claims, Roles, Verification)"]
+    Search --> API["HTTP API & Web UI<br/>api/api.py, api/web/"]
+    Board --> API
+    Board --> Export["Export Engine<br/>board/export.py (Markdown, CSV, JSON)"]
 ```
 
 ## Package Structure & Module Responsibilities
@@ -88,3 +68,9 @@ SQLite database (`sourceboard.sqlite3`):
 - `chunks_fts`: FTS5 virtual table for lexical indexing.
 - `theses`: Claim title, description body, revision number.
 - `evidence`: Link between a chunk and a thesis, assigned role, note, `context_checked` flag, and checked revision snapshot.
+
+## Related Documentation
+
+- [README](../README.md) — Overview, installation, and CLI reference.
+- [Configuration Guide](CONFIGURATION.md) — Environment variables and CLI overrides.
+- [Operations & Runbook](RUNBOOK.md) — Deployment, evaluation, resource guards, and backup/restore.
