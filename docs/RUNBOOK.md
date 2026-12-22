@@ -44,7 +44,7 @@ Outputs comparative Hit@K and MRR across:
 | Scanned Document OCR | `tesseract` | `brew install tesseract tesseract-lang` | `sudo apt-get install tesseract-ocr tesseract-ocr-rus` |
 | PDF Page Rendering | `pdftoppm` (poppler) | `brew install poppler` | `sudo apt-get install poppler-utils` |
 
-## Incomplete embeddings and resource boundaries
+## 5. Incomplete Embeddings and Resource Boundaries
 
 An unchanged source is skipped only if vectors required by the current embedder are
 present. After a transient embedding failure, another ordinary scan retries that source;
@@ -58,7 +58,7 @@ PDF/OCR/ASR processing. Use the local CLI and trusted archives; do not expose th
 remote file-processing service. For hostile archives, separate process/container resource
 limits and parser advisory triage are prerequisites, not properties claimed by this tool.
 
-## Reproducible archive acceptance and restore
+## 6. Reproducible Archive Acceptance and Restore
 
 Before claiming semantic quality:
 
@@ -80,7 +80,7 @@ Before claiming semantic quality:
 Real Gemma/media execution, annotated archive quality, parser isolation and target restore
 are external acceptance steps. Offline HashEmbedder tests and a wheel smoke do not prove them.
 
-## Extraction resource guards
+## 7. Extraction Resource Guards
 
 DOCX archives declaring more than 128 MiB total expanded entries and images over
 40 million pixels are rejected before XML/OCR/model processing. Image queries use
@@ -88,3 +88,9 @@ the same pixel guard. Chunk sizes must be positive integers; media windows must 
 finite and positive, preventing non-progressing extraction loops. These checks are
 resource guards, not a parser sandbox: use trusted local archives. Hostile PDF/media
 CPU limits and process/container memory isolation still need target qualification.
+
+## Related Documentation
+
+- [Configuration Guide](CONFIGURATION.md) — Environment variables, CLI overrides, and model caching.
+- [Security Policy](../SECURITY.md) — Trust boundary, implemented guards, and vulnerability reporting.
+- [Walkthrough](demo.md) — End-to-end offline demo workflow.
