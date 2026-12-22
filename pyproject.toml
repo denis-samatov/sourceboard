@@ -4,6 +4,31 @@ version = "0.1.0"
 description = "Local multimodal evidence board: find quotes, pages, frames and timecodes for your claims with EmbeddingGemma 2."
 readme = "README.md"
 license = "Apache-2.0"
+authors = [{ name = "Denis Samatov" }]
+keywords = [
+    "evidence",
+    "fact-checking",
+    "multimodal-search",
+    "embeddinggemma",
+    "local-first",
+    "sqlite-fts5",
+    "research",
+    "journalism",
+    "ocr",
+    "asr",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Text Processing :: Indexing",
+]
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",
@@ -14,6 +39,13 @@ dependencies = [
     "python-docx>=1.1",
     "pillow>=13.0.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/denis-samatov/sourceboard"
+Repository = "https://github.com/denis-samatov/sourceboard"
+Documentation = "https://github.com/denis-samatov/sourceboard/tree/main/docs"
+Issues = "https://github.com/denis-samatov/sourceboard/issues"
+Changelog = "https://github.com/denis-samatov/sourceboard/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 # EmbeddingGemma 2 (text, images, audio). Model card requires sentence-transformers>=6.1.0.

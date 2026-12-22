@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/denis-samatov/sourceboard#documentation
+    about: Browse setup, architecture, configuration, and runbook guides.
+  - name: Security Policy
+    url: https://github.com/denis-samatov/sourceboard/blob/main/SECURITY.md
+    about: Report unpatched security vulnerabilities privately instead of opening a public issue.
